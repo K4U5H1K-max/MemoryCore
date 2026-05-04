@@ -1,0 +1,9 @@
+{
+  "name": "memorycore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Obsidian-like note taking app prototype",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

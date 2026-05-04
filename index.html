@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MemoryCore</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MemoryCore</p>
+        <h1>Notes as nodes</h1>
+      </div>
+      <button id="addNodeBtn" class="add-node-btn" type="button">Add node</button>
+    </header>
+
+    <main class="board-wrap">
+      <section class="graph-board" aria-label="Node board">
+        <div id="canvasStage" class="canvas-stage">
+          <div class="graph-grid"></div>
+          <div id="nodeLayer" class="node-layer"></div>
+        </div>
+        <aside id="detailsPanel" class="details-panel hidden" aria-hidden="true">
+          <div class="details-header">
+            <div>
+              <p class="details-eyebrow">Node details</p>
+              <h2 id="detailsTitle">Select a node</h2>
+            </div>
+            <button id="closeDetailsBtn" class="icon-btn" type="button" aria-label="Close details">x</button>
+          </div>
+          <form id="detailsForm" class="details-form">
+            <label>
+              Node name
+              <input id="detailsName" type="text" maxlength="40">
+            </label>
+            <label>
+              Memory understanding
+              <textarea id="detailsUnderstanding" rows="8" maxlength="280"></textarea>
+            </label>
+            <div class="details-actions">
+              <button id="saveDetailsBtn" class="primary-btn" type="submit">Save</button>
+              <button id="deleteNodeBtn" class="danger-btn" type="button">Delete</button>
+            </div>
+          </form>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add node</h2>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close">x</button>
+      </div>
+      <form id="nodeForm" class="node-form">
+        <label>
+          Node name
+          <input id="nodeName" name="nodeName" type="text" maxlength="40" placeholder="Enter node name" required>
+        </label>
+        <label>
+          Memory understanding
+          <textarea id="nodeUnderstanding" name="nodeUnderstanding" rows="5" maxlength="280" placeholder="What does this node represent?" required></textarea>
+        </label>
+        <div class="modal-actions">
+          <button id="cancelNodeBtn" class="secondary-btn" type="button">Cancel</button>
+          <button class="primary-btn" type="submit">Create node</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
